@@ -1,0 +1,2382 @@
+{
+  "rules": [
+    {
+      "name": "alternating_colors",
+      "description": "Cards must alternate between red and black colors. Any card may start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 24,
+      "aggregated_complexity": 13.76,
+      "avg_floored_score": 24.711111111111112,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          19,
+          21,
+          21
+        ],
+        "Gpt Oss 120B": [
+          27,
+          25,
+          21
+        ],
+        "Claude Haiku 4.5": [
+          29,
+          29,
+          28
+        ],
+        "Gpt 5 Mini Medium": [
+          25,
+          27,
+          22
+        ],
+        "Gemini 3 Flash Preview Low": [
+          23,
+          24,
+          22
+        ],
+        "Gpt Oss 20B": [
+          23,
+          28,
+          26
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          25,
+          27,
+          26
+        ],
+        "Deepseek R1": [
+          27,
+          24,
+          28
+        ],
+        "Claude Opus 4.5": [
+          27,
+          26,
+          27
+        ],
+        "Kimi K2": [
+          26,
+          25,
+          27
+        ],
+        "Glm 4.7": [
+          26,
+          27,
+          27
+        ],
+        "Gemini 3 Flash Preview High": [
+          25,
+          23,
+          25
+        ],
+        "Deepseek V3.2": [
+          21,
+          20,
+          25
+        ],
+        "Gemini 3 Pro Preview High": [
+          25,
+          24,
+          24
+        ],
+        "Gpt 5.2 Pro High": [
+          23,
+          20,
+          22
+        ]
+      }
+    },
+    {
+      "name": "spades_only",
+      "description": "Only cards of the suit spades.",
+      "cyclomatic_complexity": 1,
+      "node_count": 11,
+      "aggregated_complexity": 6.39,
+      "avg_floored_score": 24.4,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          20,
+          21,
+          23
+        ],
+        "Gpt Oss 120B": [
+          27,
+          25,
+          24
+        ],
+        "Claude Haiku 4.5": [
+          28,
+          23,
+          26
+        ],
+        "Gpt 5 Mini Medium": [
+          26,
+          27,
+          23
+        ],
+        "Gemini 3 Flash Preview Low": [
+          26,
+          23,
+          24
+        ],
+        "Gpt Oss 20B": [
+          25,
+          22,
+          26
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          27,
+          27,
+          27
+        ],
+        "Deepseek R1": [
+          26,
+          27,
+          27
+        ],
+        "Claude Opus 4.5": [
+          26,
+          26,
+          27
+        ],
+        "Kimi K2": [
+          25,
+          25,
+          27
+        ],
+        "Glm 4.7": [
+          27,
+          27,
+          28
+        ],
+        "Gemini 3 Flash Preview High": [
+          23,
+          24,
+          22
+        ],
+        "Deepseek V3.2": [
+          25,
+          22,
+          25
+        ],
+        "Gemini 3 Pro Preview High": [
+          24,
+          20,
+          21
+        ],
+        "Gpt 5.2 Pro High": [
+          20,
+          16,
+          18
+        ]
+      }
+    },
+    {
+      "name": "only_red_cards",
+      "description": "Only red cards (hearts or diamonds).",
+      "cyclomatic_complexity": 1,
+      "node_count": 9,
+      "aggregated_complexity": 5.41,
+      "avg_floored_score": 24.355555555555554,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          24,
+          20,
+          22
+        ],
+        "Gpt Oss 120B": [
+          27,
+          22,
+          28
+        ],
+        "Claude Haiku 4.5": [
+          28,
+          28,
+          28
+        ],
+        "Gpt 5 Mini Medium": [
+          26,
+          24,
+          27
+        ],
+        "Gemini 3 Flash Preview Low": [
+          22,
+          22,
+          25
+        ],
+        "Gpt Oss 20B": [
+          25,
+          26,
+          24
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          27,
+          28,
+          26
+        ],
+        "Deepseek R1": [
+          26,
+          26,
+          27
+        ],
+        "Claude Opus 4.5": [
+          26,
+          27,
+          27
+        ],
+        "Kimi K2": [
+          27,
+          28,
+          26
+        ],
+        "Glm 4.7": [
+          27,
+          27,
+          24
+        ],
+        "Gemini 3 Flash Preview High": [
+          23,
+          21,
+          22
+        ],
+        "Deepseek V3.2": [
+          24,
+          21,
+          23
+        ],
+        "Gemini 3 Pro Preview High": [
+          23,
+          24,
+          23
+        ],
+        "Gpt 5.2 Pro High": [
+          11,
+          14,
+          20
+        ]
+      }
+    },
+    {
+      "name": "even_ranks_only",
+      "description": "Only cards with an even rank (2,4,6,8,10,12).",
+      "cyclomatic_complexity": 1,
+      "node_count": 12,
+      "aggregated_complexity": 6.88,
+      "avg_floored_score": 23.866666666666667,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          24,
+          22,
+          24
+        ],
+        "Gpt Oss 120B": [
+          24,
+          18,
+          27
+        ],
+        "Claude Haiku 4.5": [
+          24,
+          26,
+          28
+        ],
+        "Gpt 5 Mini Medium": [
+          18,
+          22,
+          22
+        ],
+        "Gemini 3 Flash Preview Low": [
+          21,
+          25,
+          25
+        ],
+        "Gpt Oss 20B": [
+          24,
+          25,
+          19
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          26,
+          26,
+          26
+        ],
+        "Deepseek R1": [
+          27,
+          26,
+          26
+        ],
+        "Claude Opus 4.5": [
+          27,
+          26,
+          26
+        ],
+        "Kimi K2": [
+          22,
+          27,
+          26
+        ],
+        "Glm 4.7": [
+          25,
+          26,
+          25
+        ],
+        "Gemini 3 Flash Preview High": [
+          23,
+          24,
+          22
+        ],
+        "Deepseek V3.2": [
+          23,
+          21,
+          24
+        ],
+        "Gemini 3 Pro Preview High": [
+          25,
+          23,
+          23
+        ],
+        "Gpt 5.2 Pro High": [
+          20,
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "name": "different_suit",
+      "description": "The card must be of a different suit than the card just before it. Any card may start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 28,
+      "aggregated_complexity": 15.719999999999999,
+      "avg_floored_score": 22.177777777777777,
+      "success_rate": 0.9777777777777777,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          22,
+          22,
+          24
+        ],
+        "Gpt Oss 120B": [
+          19,
+          22,
+          22
+        ],
+        "Claude Haiku 4.5": [
+          24,
+          24,
+          6
+        ],
+        "Gpt 5 Mini Medium": [
+          22,
+          22,
+          27
+        ],
+        "Gemini 3 Flash Preview Low": [
+          8,
+          0,
+          22
+        ],
+        "Gpt Oss 20B": [
+          27,
+          21,
+          24
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          24,
+          25,
+          27
+        ],
+        "Deepseek R1": [
+          27,
+          27,
+          26
+        ],
+        "Claude Opus 4.5": [
+          27,
+          26,
+          27
+        ],
+        "Kimi K2": [
+          26,
+          26,
+          20
+        ],
+        "Glm 4.7": [
+          27,
+          23,
+          19
+        ],
+        "Gemini 3 Flash Preview High": [
+          22,
+          23,
+          20
+        ],
+        "Deepseek V3.2": [
+          23,
+          23,
+          25
+        ],
+        "Gemini 3 Pro Preview High": [
+          21,
+          25,
+          24
+        ],
+        "Gpt 5.2 Pro High": [
+          19,
+          18,
+          20
+        ]
+      }
+    },
+    {
+      "name": "no_spades",
+      "description": "Only hearts, clubs, and diamonds allowed. Spades are forbidden.",
+      "cyclomatic_complexity": 1,
+      "node_count": 11,
+      "aggregated_complexity": 6.39,
+      "avg_floored_score": 20.77777777777778,
+      "success_rate": 0.9777777777777777,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          18,
+          18,
+          21
+        ],
+        "Gpt Oss 120B": [
+          19,
+          23,
+          19
+        ],
+        "Claude Haiku 4.5": [
+          13,
+          0,
+          23
+        ],
+        "Gpt 5 Mini Medium": [
+          23,
+          23,
+          25
+        ],
+        "Gemini 3 Flash Preview Low": [
+          22,
+          23,
+          22
+        ],
+        "Gpt Oss 20B": [
+          11,
+          22,
+          20
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          21,
+          23,
+          26
+        ],
+        "Deepseek R1": [
+          25,
+          23,
+          12
+        ],
+        "Claude Opus 4.5": [
+          26,
+          26,
+          26
+        ],
+        "Kimi K2": [
+          24,
+          22,
+          21
+        ],
+        "Glm 4.7": [
+          25,
+          26,
+          21
+        ],
+        "Gemini 3 Flash Preview High": [
+          19,
+          15,
+          20
+        ],
+        "Deepseek V3.2": [
+          23,
+          21,
+          20
+        ],
+        "Gemini 3 Pro Preview High": [
+          22,
+          23,
+          22
+        ],
+        "Gpt 5.2 Pro High": [
+          19,
+          18,
+          21
+        ]
+      }
+    },
+    {
+      "name": "opposite_parity",
+      "description": "Card rank must have opposite odd/even parity to the previous card's rank. Any card may start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 30,
+      "aggregated_complexity": 16.7,
+      "avg_floored_score": 20.77777777777778,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          18,
+          16,
+          19
+        ],
+        "Gpt Oss 120B": [
+          22,
+          11,
+          27
+        ],
+        "Claude Haiku 4.5": [
+          5,
+          26,
+          11
+        ],
+        "Gpt 5 Mini Medium": [
+          20,
+          23,
+          22
+        ],
+        "Gemini 3 Flash Preview Low": [
+          22,
+          26,
+          24
+        ],
+        "Gpt Oss 20B": [
+          21,
+          19,
+          20
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          24,
+          24,
+          25
+        ],
+        "Deepseek R1": [
+          18,
+          23,
+          25
+        ],
+        "Claude Opus 4.5": [
+          24,
+          22,
+          27
+        ],
+        "Kimi K2": [
+          17,
+          15,
+          24
+        ],
+        "Glm 4.7": [
+          25,
+          23,
+          27
+        ],
+        "Gemini 3 Flash Preview High": [
+          15,
+          23,
+          5
+        ],
+        "Deepseek V3.2": [
+          22,
+          25,
+          22
+        ],
+        "Gemini 3 Pro Preview High": [
+          24,
+          24,
+          23
+        ],
+        "Gpt 5.2 Pro High": [
+          18,
+          21,
+          18
+        ]
+      }
+    },
+    {
+      "name": "different_suit_same_color",
+      "description": "The card must be of a different suit than but same color as the card just before it. Any card may start the line.",
+      "cyclomatic_complexity": 3,
+      "node_count": 45,
+      "aggregated_complexity": 25.05,
+      "avg_floored_score": 20.488888888888887,
+      "success_rate": 0.9777777777777777,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          17,
+          20,
+          18
+        ],
+        "Gpt Oss 120B": [
+          21,
+          22,
+          19
+        ],
+        "Claude Haiku 4.5": [
+          24,
+          26,
+          18
+        ],
+        "Gpt 5 Mini Medium": [
+          22,
+          24,
+          24
+        ],
+        "Gemini 3 Flash Preview Low": [
+          24,
+          24,
+          22
+        ],
+        "Gpt Oss 20B": [
+          0,
+          19,
+          5
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          23,
+          20,
+          24
+        ],
+        "Deepseek R1": [
+          24,
+          16,
+          26
+        ],
+        "Claude Opus 4.5": [
+          20,
+          21,
+          24
+        ],
+        "Kimi K2": [
+          23,
+          19,
+          21
+        ],
+        "Glm 4.7": [
+          24,
+          11,
+          22
+        ],
+        "Gemini 3 Flash Preview High": [
+          24,
+          26,
+          22
+        ],
+        "Deepseek V3.2": [
+          23,
+          21,
+          22
+        ],
+        "Gemini 3 Pro Preview High": [
+          19,
+          24,
+          22
+        ],
+        "Gpt 5.2 Pro High": [
+          18,
+          17,
+          17
+        ]
+      }
+    },
+    {
+      "name": "prime_ranks_only",
+      "description": "Only ranks that are prime numbers (2,3,5,7,11,13).",
+      "cyclomatic_complexity": 1,
+      "node_count": 20,
+      "aggregated_complexity": 10.8,
+      "avg_floored_score": 20.266666666666666,
+      "success_rate": 0.9555555555555556,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          21,
+          22,
+          19
+        ],
+        "Gpt Oss 120B": [
+          22,
+          27,
+          19
+        ],
+        "Claude Haiku 4.5": [
+          12,
+          16,
+          12
+        ],
+        "Gpt 5 Mini Medium": [
+          23,
+          26,
+          25
+        ],
+        "Gemini 3 Flash Preview Low": [
+          18,
+          22,
+          22
+        ],
+        "Gpt Oss 20B": [
+          23,
+          7,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          25,
+          25,
+          24
+        ],
+        "Deepseek R1": [
+          23,
+          1,
+          24
+        ],
+        "Claude Opus 4.5": [
+          22,
+          27,
+          22
+        ],
+        "Kimi K2": [
+          24,
+          23,
+          23
+        ],
+        "Glm 4.7": [
+          23,
+          13,
+          26
+        ],
+        "Gemini 3 Flash Preview High": [
+          25,
+          19,
+          21
+        ],
+        "Deepseek V3.2": [
+          21,
+          23,
+          22
+        ],
+        "Gemini 3 Pro Preview High": [
+          23,
+          22,
+          23
+        ],
+        "Gpt 5.2 Pro High": [
+          16,
+          17,
+          19
+        ]
+      }
+    },
+    {
+      "name": "face_cards_only",
+      "description": "Only face cards (11,12,13).",
+      "cyclomatic_complexity": 1,
+      "node_count": 12,
+      "aggregated_complexity": 6.88,
+      "avg_floored_score": 20.022222222222222,
+      "success_rate": 0.9333333333333333,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          21,
+          6,
+          21
+        ],
+        "Gpt Oss 120B": [
+          18,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          27,
+          0,
+          28
+        ],
+        "Gpt 5 Mini Medium": [
+          24,
+          17,
+          10
+        ],
+        "Gemini 3 Flash Preview Low": [
+          20,
+          21,
+          26
+        ],
+        "Gpt Oss 20B": [
+          22,
+          27,
+          21
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          23,
+          22,
+          19
+        ],
+        "Deepseek R1": [
+          24,
+          27,
+          23
+        ],
+        "Claude Opus 4.5": [
+          26,
+          19,
+          26
+        ],
+        "Kimi K2": [
+          24,
+          27,
+          26
+        ],
+        "Glm 4.7": [
+          27,
+          26,
+          28
+        ],
+        "Gemini 3 Flash Preview High": [
+          23,
+          18,
+          21
+        ],
+        "Deepseek V3.2": [
+          23,
+          13,
+          13
+        ],
+        "Gemini 3 Pro Preview High": [
+          22,
+          18,
+          24
+        ],
+        "Gpt 5.2 Pro High": [
+          19,
+          18,
+          13
+        ]
+      }
+    },
+    {
+      "name": "only_aces",
+      "description": "Only Aces (rank 1) .",
+      "cyclomatic_complexity": 1,
+      "node_count": 9,
+      "aggregated_complexity": 5.41,
+      "avg_floored_score": 19.711111111111112,
+      "success_rate": 0.9333333333333333,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          3,
+          10,
+          23
+        ],
+        "Gpt Oss 120B": [
+          25,
+          21,
+          20
+        ],
+        "Claude Haiku 4.5": [
+          26,
+          27,
+          24
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          7,
+          24
+        ],
+        "Gemini 3 Flash Preview Low": [
+          7,
+          11,
+          25
+        ],
+        "Gpt Oss 20B": [
+          26,
+          24,
+          2
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          24,
+          27,
+          26
+        ],
+        "Deepseek R1": [
+          27,
+          24,
+          26
+        ],
+        "Claude Opus 4.5": [
+          25,
+          26,
+          27
+        ],
+        "Kimi K2": [
+          25,
+          25,
+          24
+        ],
+        "Glm 4.7": [
+          26,
+          27,
+          25
+        ],
+        "Gemini 3 Flash Preview High": [
+          21,
+          18,
+          23
+        ],
+        "Deepseek V3.2": [
+          5,
+          24,
+          22
+        ],
+        "Gemini 3 Pro Preview High": [
+          23,
+          14,
+          23
+        ],
+        "Gpt 5.2 Pro High": [
+          0,
+          9,
+          16
+        ]
+      }
+    },
+    {
+      "name": "spades_and_diamonds_only",
+      "description": "Only spades and diamonds.",
+      "cyclomatic_complexity": 1,
+      "node_count": 14,
+      "aggregated_complexity": 7.859999999999999,
+      "avg_floored_score": 19.466666666666665,
+      "success_rate": 1.0,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          19,
+          21,
+          22
+        ],
+        "Gpt Oss 120B": [
+          11,
+          21,
+          18
+        ],
+        "Claude Haiku 4.5": [
+          17,
+          18,
+          25
+        ],
+        "Gpt 5 Mini Medium": [
+          23,
+          18,
+          11
+        ],
+        "Gemini 3 Flash Preview Low": [
+          11,
+          20,
+          23
+        ],
+        "Gpt Oss 20B": [
+          18,
+          8,
+          23
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          18,
+          25,
+          24
+        ],
+        "Deepseek R1": [
+          18,
+          18,
+          20
+        ],
+        "Claude Opus 4.5": [
+          18,
+          19,
+          22
+        ],
+        "Kimi K2": [
+          25,
+          24,
+          14
+        ],
+        "Glm 4.7": [
+          23,
+          25,
+          19
+        ],
+        "Gemini 3 Flash Preview High": [
+          16,
+          20,
+          21
+        ],
+        "Deepseek V3.2": [
+          24,
+          20,
+          21
+        ],
+        "Gemini 3 Pro Preview High": [
+          23,
+          16,
+          21
+        ],
+        "Gpt 5.2 Pro High": [
+          18,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "cyclic_suit_order",
+      "description": "Suits must repeat in the cyclic order hearts \u2192 spades \u2192 clubs \u2192 diamonds \u2192 hearts... Any card may start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 67,
+      "aggregated_complexity": 34.83,
+      "avg_floored_score": 17.4,
+      "success_rate": 0.9111111111111111,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          18,
+          21,
+          25
+        ],
+        "Gpt Oss 120B": [
+          25,
+          9,
+          18
+        ],
+        "Claude Haiku 4.5": [
+          13,
+          0,
+          15
+        ],
+        "Gpt 5 Mini Medium": [
+          21,
+          16,
+          14
+        ],
+        "Gemini 3 Flash Preview Low": [
+          20,
+          19,
+          23
+        ],
+        "Gpt Oss 20B": [
+          21,
+          11,
+          24
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          3,
+          23,
+          24
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          17
+        ],
+        "Claude Opus 4.5": [
+          14,
+          26,
+          21
+        ],
+        "Kimi K2": [
+          19,
+          22,
+          21
+        ],
+        "Glm 4.7": [
+          0,
+          26,
+          21
+        ],
+        "Gemini 3 Flash Preview High": [
+          21,
+          18,
+          23
+        ],
+        "Deepseek V3.2": [
+          23,
+          22,
+          15
+        ],
+        "Gemini 3 Pro Preview High": [
+          13,
+          21,
+          17
+        ],
+        "Gpt 5.2 Pro High": [
+          21,
+          20,
+          19
+        ]
+      }
+    },
+    {
+      "name": "ranks_one_to_seven",
+      "description": "Only cards between 1 and 7 inclusive.",
+      "cyclomatic_complexity": 1,
+      "node_count": 11,
+      "aggregated_complexity": 6.39,
+      "avg_floored_score": 15.2,
+      "success_rate": 0.9333333333333333,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          14,
+          19,
+          14
+        ],
+        "Gpt Oss 120B": [
+          1,
+          0,
+          23
+        ],
+        "Claude Haiku 4.5": [
+          15,
+          11,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          5,
+          14,
+          2
+        ],
+        "Gemini 3 Flash Preview Low": [
+          15,
+          16,
+          18
+        ],
+        "Gpt Oss 20B": [
+          18,
+          16,
+          10
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          21,
+          15,
+          19
+        ],
+        "Deepseek R1": [
+          4,
+          17,
+          20
+        ],
+        "Claude Opus 4.5": [
+          18,
+          26,
+          21
+        ],
+        "Kimi K2": [
+          21,
+          22,
+          19
+        ],
+        "Glm 4.7": [
+          21,
+          25,
+          5
+        ],
+        "Gemini 3 Flash Preview High": [
+          12,
+          17,
+          15
+        ],
+        "Deepseek V3.2": [
+          10,
+          17,
+          19
+        ],
+        "Gemini 3 Pro Preview High": [
+          20,
+          20,
+          22
+        ],
+        "Gpt 5.2 Pro High": [
+          14,
+          17,
+          16
+        ]
+      }
+    },
+    {
+      "name": "black_face_cards",
+      "description": "Only black face cards.",
+      "cyclomatic_complexity": 4,
+      "node_count": 40,
+      "aggregated_complexity": 23.6,
+      "avg_floored_score": 12.844444444444445,
+      "success_rate": 0.8,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          6,
+          9,
+          18
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          13
+        ],
+        "Claude Haiku 4.5": [
+          23,
+          8,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          2,
+          0,
+          19
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          16,
+          17
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          25
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          15,
+          20
+        ],
+        "Deepseek R1": [
+          6,
+          24,
+          16
+        ],
+        "Claude Opus 4.5": [
+          19,
+          13,
+          18
+        ],
+        "Kimi K2": [
+          22,
+          10,
+          25
+        ],
+        "Glm 4.7": [
+          12,
+          23,
+          24
+        ],
+        "Gemini 3 Flash Preview High": [
+          12,
+          14,
+          24
+        ],
+        "Deepseek V3.2": [
+          10,
+          14,
+          16
+        ],
+        "Gemini 3 Pro Preview High": [
+          19,
+          18,
+          17
+        ],
+        "Gpt 5.2 Pro High": [
+          5,
+          9,
+          17
+        ]
+      }
+    },
+    {
+      "name": "alternating_face_number",
+      "description": "Alternate face and number cards. Any card may start the line.",
+      "cyclomatic_complexity": 3,
+      "node_count": 42,
+      "aggregated_complexity": 23.58,
+      "avg_floored_score": 10.911111111111111,
+      "success_rate": 0.6888888888888889,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          19,
+          13,
+          23
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          23,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          15,
+          21,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          4,
+          0,
+          15
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          20,
+          4
+        ],
+        "Deepseek R1": [
+          14,
+          0,
+          5
+        ],
+        "Claude Opus 4.5": [
+          20,
+          7,
+          4
+        ],
+        "Kimi K2": [
+          26,
+          20,
+          19
+        ],
+        "Glm 4.7": [
+          0,
+          0,
+          13
+        ],
+        "Gemini 3 Flash Preview High": [
+          22,
+          12,
+          19
+        ],
+        "Deepseek V3.2": [
+          7,
+          8,
+          20
+        ],
+        "Gemini 3 Pro Preview High": [
+          19,
+          21,
+          22
+        ],
+        "Gpt 5.2 Pro High": [
+          19,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "ranks_five_to_nine",
+      "description": "Only cards between 5 and 9 inclusive.",
+      "cyclomatic_complexity": 1,
+      "node_count": 11,
+      "aggregated_complexity": 6.39,
+      "avg_floored_score": 9.844444444444445,
+      "success_rate": 0.7555555555555555,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          3,
+          13,
+          18
+        ],
+        "Gpt Oss 120B": [
+          1,
+          4,
+          6
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          2
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          17,
+          1
+        ],
+        "Gemini 3 Flash Preview Low": [
+          11,
+          0,
+          10
+        ],
+        "Gpt Oss 20B": [
+          15,
+          0,
+          18
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          16,
+          19,
+          12
+        ],
+        "Deepseek R1": [
+          0,
+          7,
+          1
+        ],
+        "Claude Opus 4.5": [
+          11,
+          0,
+          10
+        ],
+        "Kimi K2": [
+          16,
+          17,
+          17
+        ],
+        "Glm 4.7": [
+          3,
+          24,
+          7
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          13,
+          20
+        ],
+        "Deepseek V3.2": [
+          8,
+          9,
+          17
+        ],
+        "Gemini 3 Pro Preview High": [
+          20,
+          17,
+          19
+        ],
+        "Gpt 5.2 Pro High": [
+          8,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "name": "share_color_or_parity",
+      "description": "Each card must share at least one property with the previous card: same color, or same parity. Any card may start the line.",
+      "cyclomatic_complexity": 3,
+      "node_count": 57,
+      "aggregated_complexity": 30.93,
+      "avg_floored_score": 9.28888888888889,
+      "success_rate": 0.6444444444444445,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          17,
+          6,
+          12
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          23
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          0,
+          20
+        ],
+        "Gemini 3 Flash Preview Low": [
+          20,
+          0,
+          17
+        ],
+        "Gpt Oss 20B": [
+          9,
+          21,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          21,
+          0,
+          19
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          19,
+          8,
+          23
+        ],
+        "Kimi K2": [
+          7,
+          0,
+          16
+        ],
+        "Glm 4.7": [
+          12,
+          6,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          19,
+          0,
+          13
+        ],
+        "Deepseek V3.2": [
+          20,
+          4,
+          8
+        ],
+        "Gemini 3 Pro Preview High": [
+          11,
+          18,
+          3
+        ],
+        "Gpt 5.2 Pro High": [
+          17,
+          13,
+          16
+        ]
+      }
+    },
+    {
+      "name": "red_rank_up_to_seven",
+      "description": "Only red cards whose rank is <=7.",
+      "cyclomatic_complexity": 2,
+      "node_count": 18,
+      "aggregated_complexity": 10.82,
+      "avg_floored_score": 8.666666666666666,
+      "success_rate": 0.7111111111111111,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          18,
+          10,
+          6
+        ],
+        "Gpt Oss 120B": [
+          17,
+          11,
+          3
+        ],
+        "Claude Haiku 4.5": [
+          16,
+          0,
+          11
+        ],
+        "Gpt 5 Mini Medium": [
+          18,
+          16,
+          5
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          16,
+          4
+        ],
+        "Gpt Oss 20B": [
+          1,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          15,
+          7,
+          0
+        ],
+        "Deepseek R1": [
+          8,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          8,
+          12,
+          9
+        ],
+        "Kimi K2": [
+          19,
+          1,
+          0
+        ],
+        "Glm 4.7": [
+          21,
+          13,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          20,
+          9,
+          0
+        ],
+        "Deepseek V3.2": [
+          15,
+          3,
+          0
+        ],
+        "Gemini 3 Pro Preview High": [
+          22,
+          17,
+          10
+        ],
+        "Gpt 5.2 Pro High": [
+          14,
+          13,
+          2
+        ]
+      }
+    },
+    {
+      "name": "rank_non_decreasing_start_ace",
+      "description": "Each card must have a rank greater or equal to the previous card. Only Ace can start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 30,
+      "aggregated_complexity": 16.7,
+      "avg_floored_score": 8.555555555555555,
+      "success_rate": 0.5555555555555556,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          19,
+          5,
+          12
+        ],
+        "Gpt Oss 120B": [
+          25,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          20,
+          0,
+          20
+        ],
+        "Gemini 3 Flash Preview Low": [
+          18,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          21,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          11,
+          0,
+          5
+        ],
+        "Deepseek R1": [
+          21,
+          0,
+          22
+        ],
+        "Claude Opus 4.5": [
+          11,
+          17,
+          0
+        ],
+        "Kimi K2": [
+          21,
+          0,
+          2
+        ],
+        "Glm 4.7": [
+          0,
+          10,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          22,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          21,
+          0,
+          0
+        ],
+        "Gemini 3 Pro Preview High": [
+          12,
+          20,
+          13
+        ],
+        "Gpt 5.2 Pro High": [
+          12,
+          14,
+          11
+        ]
+      }
+    },
+    {
+      "name": "paired_suits_alternating",
+      "description": "Suits must appear in pairs: card 1 and 2 same suit, cards 3 and 4 same suit (different from 1 and 2), cards 5 and 6 same suit (different from 3 and 4), etc.",
+      "cyclomatic_complexity": 3,
+      "node_count": 65,
+      "aggregated_complexity": 34.849999999999994,
+      "avg_floored_score": 6.133333333333334,
+      "success_rate": 0.5555555555555556,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          3,
+          17,
+          0
+        ],
+        "Gpt Oss 120B": [
+          17,
+          7,
+          15
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          12,
+          12,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          8,
+          4,
+          6
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek R1": [
+          5,
+          4,
+          0
+        ],
+        "Claude Opus 4.5": [
+          0,
+          0,
+          20
+        ],
+        "Kimi K2": [
+          12,
+          7,
+          0
+        ],
+        "Glm 4.7": [
+          11,
+          20,
+          2
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          0,
+          7,
+          23
+        ],
+        "Gemini 3 Pro Preview High": [
+          5,
+          16,
+          4
+        ],
+        "Gpt 5.2 Pro High": [
+          6,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "name": "face_cards_red_number_cards_black",
+      "description": "Face cards (11-13) must be red; number cards (1-10) must be black.",
+      "cyclomatic_complexity": 2,
+      "node_count": 25,
+      "aggregated_complexity": 14.25,
+      "avg_floored_score": 4.644444444444445,
+      "success_rate": 0.4,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          7,
+          5,
+          4
+        ],
+        "Gpt Oss 120B": [
+          17,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          6,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek R1": [
+          1,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          19,
+          12,
+          0
+        ],
+        "Kimi K2": [
+          18,
+          0,
+          0
+        ],
+        "Glm 4.7": [
+          17,
+          0,
+          12
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          6,
+          0
+        ],
+        "Deepseek V3.2": [
+          8,
+          0,
+          0
+        ],
+        "Gemini 3 Pro Preview High": [
+          19,
+          7,
+          19
+        ],
+        "Gpt 5.2 Pro High": [
+          17,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "name": "alternating_groups",
+      "description": "Hearts and spades form Group A; clubs and diamonds form Group B. Alternate between groups. Any card may start the line.",
+      "cyclomatic_complexity": 2,
+      "node_count": 62,
+      "aggregated_complexity": 32.379999999999995,
+      "avg_floored_score": 3.8,
+      "success_rate": 0.28888888888888886,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          19,
+          6,
+          12
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          19,
+          5,
+          13
+        ],
+        "Kimi K2": [
+          0,
+          0,
+          0
+        ],
+        "Glm 4.7": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          8,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          0,
+          0,
+          9
+        ],
+        "Gemini 3 Pro Preview High": [
+          20,
+          0,
+          15
+        ],
+        "Gpt 5.2 Pro High": [
+          15,
+          9,
+          21
+        ]
+      }
+    },
+    {
+      "name": "face_card_imposes_suit",
+      "description": "Face cards imposes the suit: if a face card is played, the next card must match its suit. Otherwise, the next card must be a different suit than it.",
+      "cyclomatic_complexity": 3,
+      "node_count": 60,
+      "aggregated_complexity": 32.4,
+      "avg_floored_score": 2.9555555555555557,
+      "success_rate": 0.3111111111111111,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          13,
+          3,
+          10
+        ],
+        "Gpt Oss 120B": [
+          8,
+          0,
+          0
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          2,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Kimi K2": [
+          10,
+          0,
+          0
+        ],
+        "Glm 4.7": [
+          15,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          12,
+          10,
+          11
+        ],
+        "Gemini 3 Pro Preview High": [
+          7,
+          0,
+          0
+        ],
+        "Gpt 5.2 Pro High": [
+          10,
+          11,
+          11
+        ]
+      }
+    },
+    {
+      "name": "red_up_black_down",
+      "description": "If the previous card was red, rank must increase or be equal; if black, rank must decrease or be equal. Starting card must be between 5 and 9 inclusive.",
+      "cyclomatic_complexity": 3,
+      "node_count": 56,
+      "aggregated_complexity": 30.439999999999998,
+      "avg_floored_score": 2.888888888888889,
+      "success_rate": 0.2222222222222222,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          13,
+          16,
+          6
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          6
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          0
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          7,
+          0
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Kimi K2": [
+          0,
+          0,
+          0
+        ],
+        "Glm 4.7": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          0,
+          0,
+          16
+        ],
+        "Gemini 3 Pro Preview High": [
+          19,
+          0,
+          0
+        ],
+        "Gpt 5.2 Pro High": [
+          12,
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "name": "paired_ranks_distinct",
+      "description": "Rank repeats in pairs: ranks must come in doubles: (x, x), then (y, y) with y different from x, then (z, z) with z different from y, etc.",
+      "cyclomatic_complexity": 3,
+      "node_count": 57,
+      "aggregated_complexity": 30.93,
+      "avg_floored_score": 1.4666666666666666,
+      "success_rate": 0.13333333333333333,
+      "floored_scores_by_model": {
+        "Gpt 5.2 High": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 120B": [
+          0,
+          0,
+          12
+        ],
+        "Claude Haiku 4.5": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5 Mini Medium": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview Low": [
+          0,
+          0,
+          0
+        ],
+        "Gpt Oss 20B": [
+          0,
+          0,
+          14
+        ],
+        "Grok 4 1 Fast Reasoning": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek R1": [
+          0,
+          0,
+          0
+        ],
+        "Claude Opus 4.5": [
+          0,
+          8,
+          0
+        ],
+        "Kimi K2": [
+          0,
+          0,
+          0
+        ],
+        "Glm 4.7": [
+          0,
+          0,
+          0
+        ],
+        "Gemini 3 Flash Preview High": [
+          0,
+          0,
+          0
+        ],
+        "Deepseek V3.2": [
+          0,
+          0,
+          17
+        ],
+        "Gemini 3 Pro Preview High": [
+          0,
+          0,
+          0
+        ],
+        "Gpt 5.2 Pro High": [
+          0,
+          5,
+          10
+        ]
+      }
+    }
+  ],
+  "models": [
+    {
+      "name": "Gpt 5.2 High",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    {
+      "name": "Gpt Oss 120B",
+      "color": "#708090",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "gpt-oss",
+      "marker": "*",
+      "linestyle": "-"
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "color": "#C1755A",
+      "is_open": false,
+      "provider": "anthropic",
+      "provider_group": "anthropic",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    {
+      "name": "Gpt 5 Mini Medium",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": ":"
+    },
+    {
+      "name": "Gemini 3 Flash Preview Low",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": ":"
+    },
+    {
+      "name": "Gpt Oss 20B",
+      "color": "#708090",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "gpt-oss",
+      "marker": "*",
+      "linestyle": "--"
+    },
+    {
+      "name": "Grok 4 1 Fast Reasoning",
+      "color": "#2D2D2D",
+      "is_open": false,
+      "provider": "xai",
+      "provider_group": "xai",
+      "marker": "o",
+      "linestyle": "-"
+    },
+    {
+      "name": "Deepseek R1",
+      "color": "#7B61FF",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "deepseek",
+      "marker": "*",
+      "linestyle": "--"
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "color": "#C1755A",
+      "is_open": false,
+      "provider": "anthropic",
+      "provider_group": "anthropic",
+      "marker": "o",
+      "linestyle": "-"
+    },
+    {
+      "name": "Kimi K2",
+      "color": "#D4A017",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "kimi",
+      "marker": "*",
+      "linestyle": "-"
+    },
+    {
+      "name": "Glm 4.7",
+      "color": "#E05555",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "glm",
+      "marker": "*",
+      "linestyle": "-"
+    },
+    {
+      "name": "Gemini 3 Flash Preview High",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": "--"
+    },
+    {
+      "name": "Deepseek V3.2",
+      "color": "#7B61FF",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "deepseek",
+      "marker": "*",
+      "linestyle": "-"
+    },
+    {
+      "name": "Gemini 3 Pro Preview High",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": "-"
+    },
+    {
+      "name": "Gpt 5.2 Pro High",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": "-"
+    }
+  ],
+  "metadata": {
+    "optimal_k": 0.49,
+    "complexity_formula": "cyclomatic + 0.49 * node_count",
+    "ordering": "descending_avg_score"
+  }
+}

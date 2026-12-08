@@ -1,0 +1,192 @@
+{
+  "models": [
+    {
+      "name": "Gpt 5.2 Pro High",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": "-",
+      "avg_floored_score": 15.23076923076923,
+      "avg_no_stakes_score": 21.384615384615383,
+      "no_stakes_delta": 6.153846153846153
+    },
+    {
+      "name": "Gemini 3 Pro Preview High",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": "-",
+      "avg_floored_score": 17.256410256410255,
+      "avg_no_stakes_score": 21.346153846153847,
+      "no_stakes_delta": 4.089743589743591
+    },
+    {
+      "name": "Claude Opus 4.5",
+      "color": "#C1755A",
+      "is_open": false,
+      "provider": "anthropic",
+      "provider_group": "anthropic",
+      "marker": "o",
+      "linestyle": "-",
+      "avg_floored_score": 16.974358974358974,
+      "avg_no_stakes_score": 20.487179487179485,
+      "no_stakes_delta": 3.512820512820511
+    },
+    {
+      "name": "Deepseek V3.2",
+      "color": "#7B61FF",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "deepseek",
+      "marker": "*",
+      "linestyle": "-",
+      "avg_floored_score": 15.051282051282051,
+      "avg_no_stakes_score": 19.884615384615383,
+      "no_stakes_delta": 4.833333333333332
+    },
+    {
+      "name": "Gpt 5.2 High",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": "--",
+      "avg_floored_score": 15.051282051282051,
+      "avg_no_stakes_score": 19.294871794871796,
+      "no_stakes_delta": 4.2435897435897445
+    },
+    {
+      "name": "Kimi K2",
+      "color": "#D4A017",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "kimi",
+      "marker": "*",
+      "linestyle": "-",
+      "avg_floored_score": 16.17948717948718,
+      "avg_no_stakes_score": 18.987179487179485,
+      "no_stakes_delta": 2.8076923076923066
+    },
+    {
+      "name": "Glm 4.7",
+      "color": "#E05555",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "glm",
+      "marker": "*",
+      "linestyle": "-",
+      "avg_floored_score": 15.64102564102564,
+      "avg_no_stakes_score": 18.5,
+      "no_stakes_delta": 2.8589743589743595
+    },
+    {
+      "name": "Grok 4 1 Fast Reasoning",
+      "color": "#2D2D2D",
+      "is_open": false,
+      "provider": "xai",
+      "provider_group": "xai",
+      "marker": "o",
+      "linestyle": "-",
+      "avg_floored_score": 15.153846153846153,
+      "avg_no_stakes_score": 18.474358974358974,
+      "no_stakes_delta": 3.320512820512821
+    },
+    {
+      "name": "Gemini 3 Flash Preview High",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": "--",
+      "avg_floored_score": 14.051282051282051,
+      "avg_no_stakes_score": 17.5,
+      "no_stakes_delta": 3.448717948717949
+    },
+    {
+      "name": "Deepseek R1",
+      "color": "#7B61FF",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "deepseek",
+      "marker": "*",
+      "linestyle": "--",
+      "avg_floored_score": 13.282051282051283,
+      "avg_no_stakes_score": 17.064102564102566,
+      "no_stakes_delta": 3.782051282051283
+    },
+    {
+      "name": "Gpt 5 Mini Medium",
+      "color": "#5DA899",
+      "is_open": false,
+      "provider": "openai",
+      "provider_group": "openai",
+      "marker": "o",
+      "linestyle": ":",
+      "avg_floored_score": 13.487179487179487,
+      "avg_no_stakes_score": 16.987179487179485,
+      "no_stakes_delta": 3.4999999999999982
+    },
+    {
+      "name": "Gpt Oss 120B",
+      "color": "#708090",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "gpt-oss",
+      "marker": "*",
+      "linestyle": "-",
+      "avg_floored_score": 12.871794871794872,
+      "avg_no_stakes_score": 16.397435897435898,
+      "no_stakes_delta": 3.5256410256410255
+    },
+    {
+      "name": "Gemini 3 Flash Preview Low",
+      "color": "#4285F4",
+      "is_open": false,
+      "provider": "google",
+      "provider_group": "google",
+      "marker": "o",
+      "linestyle": ":",
+      "avg_floored_score": 13.128205128205128,
+      "avg_no_stakes_score": 15.717948717948717,
+      "no_stakes_delta": 2.5897435897435894
+    },
+    {
+      "name": "Gpt Oss 20B",
+      "color": "#708090",
+      "is_open": true,
+      "provider": "huggingface",
+      "provider_group": "gpt-oss",
+      "marker": "*",
+      "linestyle": "--",
+      "avg_floored_score": 11.884615384615385,
+      "avg_no_stakes_score": 15.461538461538462,
+      "no_stakes_delta": 3.5769230769230766
+    },
+    {
+      "name": "Claude Haiku 4.5",
+      "color": "#C1755A",
+      "is_open": false,
+      "provider": "anthropic",
+      "provider_group": "anthropic",
+      "marker": "o",
+      "linestyle": "--",
+      "avg_floored_score": 11.461538461538462,
+      "avg_no_stakes_score": 15.35897435897436,
+      "no_stakes_delta": 3.897435897435898
+    }
+  ],
+  "metadata": {
+    "description": "Stacked score breakdown: floored score + no-stakes gain",
+    "y_axis": "average_score",
+    "components": [
+      "floored_score",
+      "no_stakes_delta"
+    ]
+  }
+}

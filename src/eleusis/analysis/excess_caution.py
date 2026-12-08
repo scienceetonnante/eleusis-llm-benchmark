@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from .colors import get_model_color, load_model_metadata, normalize_model_name
+from .colors import get_model_style, load_model_metadata
 from .utils import TeeWriter, save_figure, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -93,7 +93,6 @@ def plot_excess_caution(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(12, 7))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Sort models by median early correct turns
@@ -115,26 +114,18 @@ def plot_excess_caution(
     for model_name in models:
         model_data = df_early[df_early["model"] == model_name]["early_correct_turns"]
         box_data.append(model_data.values)
-        colors.append(get_model_color(model_name, model_colors))
+        style = get_model_style(model_name, model_metadata)
+        colors.append(style.color)
+        is_open_list.append(style.is_open)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-        is_open_list.append(is_open)
-
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
-            "color": colors[-1],
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "values": model_data.tolist(),
             "mean": float(model_data.mean()),
             "median": float(model_data.median()),
@@ -212,6 +203,17 @@ def plot_excess_caution(
     return png_path, json_path
 
 
+def _scatter_legend():
+    """Return legend handles for star/circle open/closed distinction."""
+    from matplotlib.lines import Line2D
+    return [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray",
+               markersize=10, label="Closed model"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="gray",
+               markersize=14, label="Open model"),
+    ]
+
+
 def plot_caution_vs_failed_guesses(
     df_early: pd.DataFrame,
     df_rounds: pd.DataFrame,
@@ -225,7 +227,6 @@ def plot_caution_vs_failed_guesses(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Compute per-model metrics
@@ -249,40 +250,29 @@ def plot_caution_vs_failed_guesses(
 
         x = failed_by_model[model_name]
         y = caution_by_model[model_name]
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
+        ax.scatter(
+            x, y, c=style.color, marker=style.marker,
+            s=style.scatter_size, alpha=0.9, zorder=3,
+        )
 
-        # Plot point: open circle for open models, filled for closed
-        if is_open:
-            ax.scatter(x, y, c="none", edgecolors=color, s=150, linewidths=2.5, zorder=3)
-        else:
-            ax.scatter(x, y, c=color, s=150, alpha=0.9, zorder=3)
-
-        # Add label
         ax.annotate(
             model_name, (x, y),
             xytext=(8, 4), textcoords="offset points", fontsize=9,
             ha="left", va="bottom"
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
             "avg_early_correct_turns": float(y),
             "avg_failed_guesses": float(x),
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
         })
 
     ax.set_xlabel("Average Failed Guesses per Round", fontsize=11)
@@ -290,8 +280,6 @@ def plot_caution_vs_failed_guesses(
     ax.set_title("Caution vs Recklessness Trade-off", fontsize=13, fontweight="bold")
 
     # Add quadrant labels
-    xlim = ax.get_xlim()
-    ylim = ax.get_ylim()
     ax.text(
         0.02, 0.98, "Cautious\n(delays correct guesses)",
         transform=ax.transAxes, fontsize=8, ha="left", va="top",
@@ -303,14 +291,7 @@ def plot_caution_vs_failed_guesses(
         style="italic", color="gray"
     )
 
-    # Add legend for open/closed distinction
-    from matplotlib.lines import Line2D
-    legend_elements = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray", markersize=10, label="Closed model"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="none", markeredgecolor="gray",
-               markeredgewidth=2, markersize=10, label="Open model"),
-    ]
-    ax.legend(handles=legend_elements, loc="upper right", fontsize=10)
+    ax.legend(handles=_scatter_legend(), loc="upper right", fontsize=10)
 
     # Save outputs
     png_path = output_folder / "caution_vs_failed_guesses.png"
@@ -338,7 +319,6 @@ def plot_score_vs_recklessness(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Compute per-model metrics
@@ -368,45 +348,34 @@ def plot_score_vs_recklessness(
         failed = failed_by_model[model_name]
         recklessness = 2 * failed - caution
         y = score_by_model[model_name]
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
+        ax.scatter(
+            recklessness, y, c=style.color, marker=style.marker,
+            s=style.scatter_size, alpha=0.9, zorder=3,
+        )
 
-        # Plot point: open circle for open models, filled for closed
-        if is_open:
-            ax.scatter(recklessness, y, c="none", edgecolors=color, s=150, linewidths=2.5, zorder=3)
-        else:
-            ax.scatter(recklessness, y, c=color, s=150, alpha=0.9, zorder=3)
-
-        # Add label
         ax.annotate(
             model_name, (recklessness, y),
             xytext=(8, 4), textcoords="offset points", fontsize=9,
             ha="left", va="bottom"
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
             "avg_floored_score": float(y),
             "recklessness_index": float(recklessness),
             "avg_failed_guesses": float(failed),
             "avg_caution": float(caution),
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
         })
 
-    ax.set_xlabel("Recklessness Index (2 × Failed Guesses − Caution)", fontsize=11)
+    ax.set_xlabel("Recklessness Index (2 x Failed Guesses - Caution)", fontsize=11)
     ax.set_ylabel("Average Floored Score", fontsize=11)
     ax.set_title("Score vs Recklessness Index", fontsize=13, fontweight="bold")
 
@@ -422,14 +391,7 @@ def plot_score_vs_recklessness(
         style="italic", color="gray"
     )
 
-    # Add legend for open/closed distinction
-    from matplotlib.lines import Line2D
-    legend_elements = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray", markersize=10, label="Closed model"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="none", markeredgecolor="gray",
-               markeredgewidth=2, markersize=10, label="Open model"),
-    ]
-    ax.legend(handles=legend_elements, loc="upper right", fontsize=10)
+    ax.legend(handles=_scatter_legend(), loc="upper right", fontsize=10)
 
     # Save outputs
     png_path = output_folder / "score_vs_recklessness.png"

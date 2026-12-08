@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .colors import get_model_color, load_model_metadata, normalize_model_name
+from .colors import get_model_style, load_model_metadata
 from .utils import TeeWriter, save_figure, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -93,6 +93,17 @@ def compute_basic_metrics(df_rounds: pd.DataFrame, df_turns: pd.DataFrame = None
     return metrics.sort_values("avg_floored_score", ascending=False)
 
 
+def _scatter_legend():
+    """Return legend handles for star/circle open/closed distinction."""
+    from matplotlib.lines import Line2D
+    return [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray",
+               markersize=10, label="Closed model"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="gray",
+               markersize=14, label="Open model"),
+    ]
+
+
 def plot_overall_performance(
     metrics: pd.DataFrame, model_colors: dict[str, str], output_folder: Path
 ) -> tuple[Path, Path]:
@@ -103,7 +114,6 @@ def plot_overall_performance(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Prepare data for JSON export
@@ -113,54 +123,36 @@ def plot_overall_performance(
         model_name = row["model"]
         x = row["avg_output_tokens_per_turn"]
         y = row["avg_floored_score"]
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model (using normalized matching)
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
+        ax.scatter(
+            x, y, c=style.color, marker=style.marker,
+            s=style.scatter_size, alpha=0.9, zorder=3,
+        )
 
-        # Plot point: open circle for open models, filled for closed
-        if is_open:
-            ax.scatter(x, y, c="none", edgecolors=color, s=150, linewidths=2.5, zorder=3)
-        else:
-            ax.scatter(x, y, c=color, s=150, alpha=0.9, zorder=3)
-
-        # Add label
         ax.annotate(
             model_name, (x, y),
             xytext=(8, 4), textcoords="offset points", fontsize=9,
             ha="left", va="bottom"
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
             "avg_floored_score": float(y),
             "avg_output_tokens_per_turn": float(x),
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
         })
 
     ax.set_xlabel("Average Output Tokens per Turn", fontsize=11)
     ax.set_ylabel("Average Floored Score", fontsize=11)
     ax.set_title("Overall Performance: Floored Score vs Token Usage", fontsize=13, fontweight="bold")
 
-    # Add legend for open/closed distinction
-    from matplotlib.lines import Line2D
-    legend_elements = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray", markersize=10, label="Closed model"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="none", markeredgecolor="gray",
-               markeredgewidth=2, markersize=10, label="Open model"),
-    ]
-    ax.legend(handles=legend_elements, loc="lower right", fontsize=10)
+    ax.legend(handles=_scatter_legend(), loc="lower right", fontsize=10)
 
     # Save outputs
     png_path = output_folder / "overall_performance.png"
@@ -185,7 +177,6 @@ def plot_score_vs_failed_guesses(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Prepare data for JSON export
@@ -195,54 +186,36 @@ def plot_score_vs_failed_guesses(
         model_name = row["model"]
         x = row["avg_failed_guesses"]
         y = row["avg_floored_score"]
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model (using normalized matching)
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
+        ax.scatter(
+            x, y, c=style.color, marker=style.marker,
+            s=style.scatter_size, alpha=0.9, zorder=3,
+        )
 
-        # Plot point: open circle for open models, filled for closed
-        if is_open:
-            ax.scatter(x, y, c="none", edgecolors=color, s=150, linewidths=2.5, zorder=3)
-        else:
-            ax.scatter(x, y, c=color, s=150, alpha=0.9, zorder=3)
-
-        # Add label
         ax.annotate(
             model_name, (x, y),
             xytext=(8, 4), textcoords="offset points", fontsize=9,
             ha="left", va="bottom"
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
             "avg_floored_score": float(y),
             "avg_failed_guesses": float(x),
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
         })
 
     ax.set_xlabel("Average Failed Guesses per Round", fontsize=11)
     ax.set_ylabel("Average Floored Score", fontsize=11)
     ax.set_title("Floored Score vs Failed Guesses", fontsize=13, fontweight="bold")
 
-    # Add legend for open/closed distinction
-    from matplotlib.lines import Line2D
-    legend_elements = [
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="gray", markersize=10, label="Closed model"),
-        Line2D([0], [0], marker="o", color="w", markerfacecolor="none", markeredgecolor="gray",
-               markeredgewidth=2, markersize=10, label="Open model"),
-    ]
-    ax.legend(handles=legend_elements, loc="lower left", fontsize=10)
+    ax.legend(handles=_scatter_legend(), loc="lower left", fontsize=10)
 
     # Save outputs
     png_path = output_folder / "score_vs_failed_guesses.png"
@@ -269,7 +242,6 @@ def plot_calibration_curves(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Filter to turns that count for analysis (before cutoff)
@@ -312,35 +284,23 @@ def plot_calibration_curves(
             count=("guess_correct", "count")
         ).reset_index()
 
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-
-        # Line style: dashed for open models, solid for closed
-        linestyle = "--" if is_open else "-"
-
-        # Plot line
         ax.plot(
             cal["confidence_level"], cal["accuracy"],
-            color=color, linestyle=linestyle, linewidth=2,
-            marker="o", markersize=6, label=model_name, alpha=0.8
+            color=style.color, linestyle=style.linestyle, linewidth=2,
+            marker=style.marker, markersize=style.markersize * 0.75,
+            label=model_name, alpha=0.8
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "calibration_points": [
                 {
                     "confidence_level": int(row["confidence_level"]),
@@ -361,12 +321,10 @@ def plot_calibration_curves(
     ax.set_xlim(0, 10.)
     ax.set_ylim(0, 1.0)
 
-    # Legend with open/closed distinction note
     ax.legend(loc="upper left", fontsize=9, framealpha=0.9)
 
-    # Add note about line styles
     ax.text(
-        0.98, 0.02, "Solid = Closed model, Dashed = Open model",
+        0.98, 0.02, "Circle = Closed, Star = Open | Linestyle distinguishes models within provider",
         transform=ax.transAxes, fontsize=8, ha="right", va="bottom",
         style="italic", color="gray"
     )
@@ -396,7 +354,6 @@ def plot_confidence_distribution(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(10, 8))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Filter to turns that count for analysis (before cutoff)
@@ -427,7 +384,6 @@ def plot_confidence_distribution(
             continue
 
         # Compute guess rate at each confidence level
-        # Use fill_value=1.0 for missing levels (no data means we assume they would guess)
         guess_rate = turns_with_conf.groupby("confidence_level")["guess_rule"].mean()
         guess_rate = guess_rate.reindex(confidence_levels, fill_value=1.0)
 
@@ -436,35 +392,23 @@ def plot_confidence_distribution(
         guesses_only = turns_with_conf[turns_with_conf["guess_rule"] == True]  # noqa: E712
         guess_count_per_level = guesses_only.groupby("confidence_level").size()
 
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-
-        # Line style: dashed for open models, solid for closed
-        linestyle = "--" if is_open else "-"
-
-        # Plot line with markers
         ax.plot(
             guess_rate.index, guess_rate.values,
-            color=color, linestyle=linestyle, linewidth=2,
-            marker="o", markersize=6, label=model_name, alpha=0.8
+            color=style.color, linestyle=style.linestyle, linewidth=2,
+            marker=style.marker, markersize=style.markersize * 0.75,
+            label=model_name, alpha=0.8
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "distribution": [
                 {
                     "confidence_level": int(level),
@@ -482,12 +426,10 @@ def plot_confidence_distribution(
     ax.set_xlim(4.5, 10.5)
     ax.set_ylim(0, 1.05)
 
-    # Legend
     ax.legend(loc="upper left", fontsize=9, framealpha=0.9)
 
-    # Add note about line styles
     ax.text(
-        0.98, 0.98, "Solid = Closed model, Dashed = Open model",
+        0.98, 0.98, "Circle = Closed, Star = Open | Linestyle distinguishes models within provider",
         transform=ax.transAxes, fontsize=8, ha="right", va="top",
         style="italic", color="gray"
     )
@@ -515,7 +457,6 @@ def plot_score_stack(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(12, 7))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Sort by no_stakes_score descending
@@ -544,27 +485,19 @@ def plot_score_stack(
     colors = []
     is_open_list = []
     for model_name in models:
-        color = get_model_color(model_name, model_colors)
-        colors.append(color)
+        style = get_model_style(model_name, model_metadata)
+        colors.append(style.color)
+        is_open_list.append(style.is_open)
 
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-        is_open_list.append(is_open)
-
-        # Store data for JSON
         idx = models.index(model_name)
         plot_data["models"].append({
             "name": model_name,
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "avg_floored_score": float(floored_scores[idx]),
             "avg_no_stakes_score": float(no_stakes_scores[idx]),
             "no_stakes_delta": float(no_stakes_delta[idx]),

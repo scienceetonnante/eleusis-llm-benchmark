@@ -9,129 +9,189 @@
 
 claude-opus-4.6:
   provider: anthropic
+  provider_group: anthropic
   model_id: claude-opus-4-6
   reasoning_budget: 16000  # budget_tokens for extended thinking
-  color: "#C1755A"  # Anthropic warm
+  color: "#C1755A"
+  marker: "o"
+  linestyle: "-"
 
 claude-opus-4.5:
   provider: anthropic
+  provider_group: anthropic
   model_id: claude-opus-4-5-20251101
   reasoning_budget: 16000  # budget_tokens for extended thinking
-  color: "#C1755A"  # Anthropic warm
+  color: "#C1755A"
+  marker: "o"
+  linestyle: "-"
 
 claude-haiku-4.5:
   provider: anthropic
+  provider_group: anthropic
   model_id: claude-haiku-4-5-20251001
   reasoning_budget: 16000  # budget_tokens for extended thinking
-  color: "#D08E76"  # Anthropic warm (lighter)
+  color: "#C1755A"
+  marker: "o"
+  linestyle: "--"
 
 # OpenAI : https://developers.openai.com/api/docs/models
 
 gpt-5-mini-medium:
   provider: openai
+  provider_group: openai
   model_id: gpt-5-mini-2025-08-07
   reasoning_effort: medium  # none|minimal|low|medium|high|xhigh
-  color: "#99BDB4"  # OpenAI teal
+  color: "#5DA899"
+  marker: "o"
+  linestyle: ":"
 
 gpt-5.2-medium:
   provider: openai
+  provider_group: openai
   model_id: gpt-5.2
   reasoning_effort: medium  # none|minimal|low|medium|high|xhigh
-  color: "#99BDB4"  # OpenAI teal (lightest)
+  color: "#5DA899"
+  marker: "o"
+  linestyle: "--"
 
 gpt-5.2-high:
   provider: openai
+  provider_group: openai
   model_id: gpt-5.2
   reasoning_effort: high  # none|minimal|low|medium|high|xhigh
-  color: "#8CB3A8"  # OpenAI teal
+  color: "#5DA899"
+  marker: "o"
+  linestyle: "--"
 
 gpt-5.2-xhigh:
   provider: openai
+  provider_group: openai
   model_id: gpt-5.2
   reasoning_effort: xhigh  # none|minimal|low|medium|high|xhigh
-  color: "#7FA99D"  # OpenAI teal (darkest)
+  color: "#5DA899"
+  marker: "o"
+  linestyle: "-"
 
 gpt-5.2-pro-high:
-    provider: openai
-    model_id: gpt-5.2-pro-2025-12-11
-    reasoning_effort: high  # none|minimal|low|medium|high|xhigh
-    color: "#7FA99D"  # OpenAI teal (darkest)
+  provider: openai
+  provider_group: openai
+  model_id: gpt-5.2-pro-2025-12-11
+  reasoning_effort: high  # none|minimal|low|medium|high|xhigh
+  color: "#5DA899"
+  marker: "o"
+  linestyle: "-"
 
 gemini-3-pro-preview-low:
   provider: google
+  provider_group: google
   model_id: gemini-3-pro-preview
   thinking_level: low
-  color: "#6E97F3"  # Gemini blue (lighter)
+  color: "#4285F4"
+  marker: "o"
+  linestyle: "-"
 
 gemini-3-pro-preview-high:
   provider: google
+  provider_group: google
   model_id: gemini-3-pro-preview
   thinking_level: high
-  color: "#4E81F0"  # Gemini blue
+  color: "#4285F4"
+  marker: "o"
+  linestyle: "-"
 
 gemini-3-flash-preview-low:
   provider: google
+  provider_group: google
   model_id: gemini-3-flash-preview
   thinking_level: low
-  color: "#AEC3F9"  # Gemini blue (lightest)
+  color: "#4285F4"
+  marker: "o"
+  linestyle: ":"
 
 gemini-3-flash-preview-high:
   provider: google
+  provider_group: google
   model_id: gemini-3-flash-preview
   thinking_level: high
-  color: "#8EADF6"  # Gemini blue (lighter)
+  color: "#4285F4"
+  marker: "o"
+  linestyle: "--"
 
 grok-4-1-fast-reasoning:
   provider: xai
+  provider_group: xai
   model_id: grok-4-1-fast-reasoning
-  color: "#1A1A1A"  # xAI black
+  color: "#2D2D2D"
+  marker: "o"
+  linestyle: "-"
 
 grok-4:
   provider: xai
+  provider_group: xai
   model_id: grok-4
-  color: "#333333"  # xAI dark gray
+  color: "#2D2D2D"
+  marker: "o"
+  linestyle: "-"
 
 # ============================================================================
 # Open Models - HuggingFace Inference Providers
 # ============================================================================
 
 deepseek-v3.2:
-    provider: huggingface
-    model_id: deepseek-ai/DeepSeek-V3.2
-    reasoning_format: think_tags  # Uses <think>...</think> in content
-    color: "#5A6AF7"  # DeepSeek blue-violet
+  provider: huggingface
+  provider_group: deepseek
+  model_id: deepseek-ai/DeepSeek-V3.2
+  reasoning_format: think_tags  # Uses <think>...</think> in content
+  color: "#7B61FF"
+  marker: "*"
+  linestyle: "-"
 
 deepseek-r1:
   provider: huggingface
+  provider_group: deepseek
   model_id: deepseek-ai/DeepSeek-R1
   hf_provider: together
   reasoning_format: think_tags  # Uses <think>...</think> in content
-  color: "#5A6AF7"  # DeepSeek blue-violet
+  color: "#7B61FF"
+  marker: "*"
+  linestyle: "--"
 
 kimi-k2:
   provider: huggingface
+  provider_group: kimi
   model_id: moonshotai/Kimi-K2-Thinking
   hf_provider: together
   reasoning_format: separate_field
-  color: "#CCCC00"  # Yellow
+  color: "#D4A017"
+  marker: "*"
+  linestyle: "-"
 
 glm-4.7:
   provider: huggingface
+  provider_group: glm
   model_id: zai-org/GLM-4.7
   hf_provider: zai-org
   reasoning_format: separate_field
-  color: "#FF7777"  # red-pink
+  color: "#E05555"
+  marker: "*"
+  linestyle: "-"
 
 gpt-oss-120b:
   provider: huggingface
+  provider_group: gpt-oss
   model_id: openai/gpt-oss-120b
   hf_provider: together
   reasoning_format: separate_field
-  color: "#707070"  # Dark gray
+  color: "#708090"
+  marker: "*"
+  linestyle: "-"
 
 gpt-oss-20b:
   provider: huggingface
+  provider_group: gpt-oss
   model_id: openai/gpt-oss-20b
   hf_provider: together
   reasoning_format: separate_field
-  color: "#B2B2B2"  # Light gray
+  color: "#708090"
+  marker: "*"
+  linestyle: "--"

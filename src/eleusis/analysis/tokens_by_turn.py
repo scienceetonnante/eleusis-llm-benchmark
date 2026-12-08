@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from .colors import get_model_color, load_model_metadata, normalize_model_name
+from .colors import get_model_style, load_model_metadata
 from .utils import TeeWriter, save_figure, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -23,7 +23,6 @@ def plot_tokens_by_turn(
     setup_matplotlib_style()
     fig, ax = plt.subplots(figsize=(12, 7))
 
-    # Load metadata for open/closed distinction
     model_metadata = load_model_metadata()
 
     # Prepare data for JSON export
@@ -50,43 +49,28 @@ def plot_tokens_by_turn(
         if len(tokens_by_turn) == 0:
             continue
 
-        color = get_model_color(model_name, model_colors)
+        style = get_model_style(model_name, model_metadata)
 
-        # Determine if open model
-        is_open = False
-        provider = "unknown"
-        normalized_name = normalize_model_name(model_name)
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            match = (norm_key == normalized_name or norm_key in normalized_name
-                     or normalized_name in norm_key)
-            if match:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-
-        # Line style: dashed for open models, solid for closed
-        linestyle = "--" if is_open else "-"
-
-        # Plot line
         ax.plot(
             tokens_by_turn["turn_number"],
             tokens_by_turn["avg_tokens"],
-            color=color,
-            linestyle=linestyle,
+            color=style.color,
+            linestyle=style.linestyle,
             linewidth=2,
-            marker="o",
-            markersize=4,
+            marker=style.marker,
+            markersize=style.markersize * 0.5,
             label=model_name,
             alpha=0.8,
         )
 
-        # Store data for JSON
         plot_data["models"].append({
             "name": model_name,
-            "color": color,
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "tokens_by_turn": [
                 {
                     "turn_number": int(row["turn_number"]),
@@ -101,12 +85,10 @@ def plot_tokens_by_turn(
     ax.set_ylabel("Average Output Tokens", fontsize=11)
     ax.set_title("Output Tokens by Turn Index", fontsize=13, fontweight="bold")
 
-    # Legend
     ax.legend(loc="upper left", fontsize=9, framealpha=0.9)
 
-    # Add note about line styles
     ax.text(
-        0.98, 0.98, "Solid = Closed model, Dashed = Open model",
+        0.98, 0.98, "Circle = Closed, Star = Open | Linestyle distinguishes models within provider",
         transform=ax.transAxes, fontsize=8, ha="right", va="top",
         style="italic", color="gray",
     )

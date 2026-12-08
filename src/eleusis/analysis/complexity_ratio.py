@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from .colors import get_model_color, load_model_metadata, normalize_model_name
+from .colors import get_model_style, load_model_metadata
 from .utils import TeeWriter, save_figure, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -90,7 +90,7 @@ def plot_complexity_ratio(
     model_colors: dict[str, str],
     output_folder: Path,
 ) -> tuple[Path, Path]:
-    """Generate bar chart with error bars for complexity ratio.
+    """Generate error bar chart with star/circle markers for complexity ratio.
 
     Returns (png_path, json_path).
     """
@@ -105,39 +105,24 @@ def plot_complexity_ratio(
     q75s = df_stats["q75"].values
     counts = df_stats["count"].values
 
-    # Prepare colors and open/closed status
-    colors = []
-    is_open_list = []
-
+    # Prepare styles
+    styles = []
     for model_name in models:
-        colors.append(get_model_color(model_name, model_colors))
-        normalized_name = normalize_model_name(model_name)
-        is_open = False
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            matches = (norm_key == normalized_name or
-                       norm_key in normalized_name or
-                       normalized_name in norm_key)
-            if matches:
-                is_open = meta["is_open"]
-                break
-        is_open_list.append(is_open)
+        styles.append(get_model_style(model_name, model_metadata))
 
     y_pos = np.arange(len(models))
 
     # Draw markers with error bars (asymmetric for quartiles)
-    for i, (model, median, q25, q75, color, is_open, count) in enumerate(
-        zip(models, medians, q25s, q75s, colors, is_open_list, counts)
+    for i, (model, median, q25, q75, style, count) in enumerate(
+        zip(models, medians, q25s, q75s, styles, counts)
     ):
-        marker = "o" if not is_open else "s"  # circle for closed, square for open
-        facecolor = color if not is_open else "white"
-        # Asymmetric error bars: [[lower_errors], [upper_errors]]
         xerr = [[median - q25], [q75 - median]]
         ax.errorbar(
             median, i, xerr=xerr,
-            fmt=marker, markersize=10, markerfacecolor=facecolor,
-            markeredgecolor=color, markeredgewidth=2,
-            ecolor=color, elinewidth=1.5, capsize=4, capthick=1.5
+            fmt=style.marker, markersize=style.markersize + 2,
+            markerfacecolor=style.color,
+            markeredgecolor=style.color, markeredgewidth=2,
+            ecolor=style.color, elinewidth=1.5, capsize=4, capthick=1.5
         )
 
         # Add ratio label
@@ -147,7 +132,7 @@ def plot_complexity_ratio(
     ax.set_yticks(y_pos)
     ax.set_yticklabels(models, fontsize=9)
     ax.set_xlabel("Complexity Ratio (Tentative / Actual)", fontsize=11)
-    ax.set_title("Rule Complexity Ratio by Model\n(Tentative rules with confidence ≥ 5)",
+    ax.set_title("Rule Complexity Ratio by Model\n(Tentative rules with confidence >= 5)",
                  fontsize=11, fontweight="bold")
     ax.invert_yaxis()
 
@@ -159,8 +144,8 @@ def plot_complexity_ratio(
     legend_elements = [
         Line2D([0], [0], marker="o", color="w", markerfacecolor="gray",
                markeredgecolor="gray", markersize=10, label="Closed model"),
-        Line2D([0], [0], marker="s", color="w", markerfacecolor="white",
-               markeredgecolor="gray", markeredgewidth=2, markersize=10, label="Open model"),
+        Line2D([0], [0], marker="*", color="w", markerfacecolor="gray",
+               markeredgecolor="gray", markersize=14, label="Open model"),
     ]
     ax.legend(handles=legend_elements, loc="lower right", fontsize=9)
 
@@ -185,10 +170,15 @@ def plot_complexity_ratio(
     }
 
     for i, model in enumerate(models):
+        style = styles[i]
         plot_data["models"].append({
             "name": model,
-            "color": colors[i],
-            "is_open": is_open_list[i],
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "median_ratio": float(medians[i]),
             "q25": float(q25s[i]),
             "q75": float(q75s[i]),
@@ -253,7 +243,7 @@ def analyze_complexity_ratio(
     tee.write("Interpretation:\n")
     tee.write("  - Ratio > 1: Model tends to overcomplicate rules\n")
     tee.write("  - Ratio < 1: Model tends to oversimplify rules\n")
-    tee.write("  - Ratio ≈ 1: Model matches actual rule complexity\n\n")
+    tee.write("  - Ratio ~ 1: Model matches actual rule complexity\n\n")
 
     # Find extremes
     most_overcomplicating = df_stats.iloc[0]

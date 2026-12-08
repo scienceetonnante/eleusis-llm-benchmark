@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from .colors import get_model_color, load_model_metadata, normalize_model_name
+from .colors import get_model_style, load_model_metadata
 from .utils import TeeWriter, save_figure, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -145,30 +145,23 @@ def plot_reckless_guessing(
     }
 
     # Left panel: Double-down rate horizontal bar chart
-    colors = []
-    is_open_list = []
+    styles = []
 
     for model_name in models:
-        colors.append(get_model_color(model_name, model_colors))
-        normalized_name = normalize_model_name(model_name)
-        is_open = False
-        provider = "unknown"
-        for key, meta in model_metadata.items():
-            norm_key = normalize_model_name(key)
-            if norm_key == normalized_name or norm_key in normalized_name or normalized_name in norm_key:
-                is_open = meta["is_open"]
-                provider = meta["provider"]
-                break
-        is_open_list.append(is_open)
+        style = get_model_style(model_name, model_metadata)
+        styles.append(style)
 
         # Gather data for JSON
         model_row = df_double_down[df_double_down["model"] == model_name].iloc[0]
         model_streaks = df_streaks[df_streaks["model"] == model_name]["streak_length"]
         plot_data["models"].append({
             "name": model_name,
-            "color": colors[-1],
-            "is_open": is_open,
-            "provider": provider,
+            "color": style.color,
+            "is_open": style.is_open,
+            "provider": style.provider,
+            "provider_group": style.provider_group,
+            "marker": style.marker,
+            "linestyle": style.linestyle,
             "double_down_rate": float(model_row["double_down_rate"]),
             "wrong_guesses": int(model_row["wrong_guesses"]),
             "next_turn_guesses": int(model_row["next_turn_guesses"]),
@@ -181,11 +174,11 @@ def plot_reckless_guessing(
     rates = df_double_down["double_down_rate"].values
 
     # Draw bars with open/closed distinction
-    for i, (model, rate, color, is_open) in enumerate(zip(models, rates, colors, is_open_list)):
-        if is_open:
-            ax1.barh(i, rate, color="white", edgecolor=color, linewidth=2, height=0.7)
+    for i, (model, rate, style) in enumerate(zip(models, rates, styles)):
+        if style.is_open:
+            ax1.barh(i, rate, color="white", edgecolor=style.color, linewidth=2, height=0.7)
         else:
-            ax1.barh(i, rate, color=color, alpha=0.7, edgecolor=color, height=0.7)
+            ax1.barh(i, rate, color=style.color, alpha=0.7, edgecolor=style.color, height=0.7)
 
         # Add percentage label
         ax1.text(rate + 0.02, i, f"{rate*100:.0f}%", va="center", fontsize=9)

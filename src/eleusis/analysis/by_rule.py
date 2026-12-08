@@ -9,7 +9,7 @@ import matplotlib.colors as mcolors
 import numpy as np
 import pandas as pd
 
-from .colors import get_color_map
+from .colors import get_style_map, load_model_metadata
 from .utils import TeeWriter, setup_matplotlib_style
 
 logger = logging.getLogger(__name__)
@@ -94,9 +94,10 @@ def plot_by_rule(
     rule_names = [r["name"] for r in rule_data]
     complexities = [r["complexity"] for r in rule_data]
 
-    # Get models and colors
+    # Get models and styles
     models = df_rounds["model"].unique()
-    color_map = get_color_map(models.tolist(), model_colors)
+    model_metadata = load_model_metadata()
+    style_map = get_style_map(models.tolist(), model_metadata)
 
     # Figure with two subplots sharing y-axis for perfect alignment
     fig_height = max(6, len(rule_data) * 0.35)
@@ -140,6 +141,7 @@ def plot_by_rule(
     for model in models:
         model_data = df_rounds[df_rounds["model"] == model]
         y_positions = model_data["rule_description"].map(rule_order)
+        style = style_map[model]
 
         # Add small jitter to avoid overlapping points
         jitter = np.random.uniform(-0.15, 0.15, len(model_data))
@@ -147,8 +149,9 @@ def plot_by_rule(
         ax_scatter.scatter(
             model_data["floored_score"],
             y_positions + jitter,
-            c=color_map[model],
-            s=60,
+            c=style.color,
+            marker=style.marker,
+            s=60 if style.marker == "o" else 90,
             alpha=0.7,
             label=model,
             edgecolors="white",
@@ -189,7 +192,18 @@ def plot_by_rule(
 
     plot_data = {
         "rules": rules_json,
-        "models": list(models),
+        "models": [
+            {
+                "name": m,
+                "color": style_map[m].color,
+                "is_open": style_map[m].is_open,
+                "provider": style_map[m].provider,
+                "provider_group": style_map[m].provider_group,
+                "marker": style_map[m].marker,
+                "linestyle": style_map[m].linestyle,
+            }
+            for m in models
+        ],
         "metadata": {
             "optimal_k": optimal_k,
             "complexity_formula": f"cyclomatic + {optimal_k:.2f} * node_count",
